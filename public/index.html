@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recettes végétariennes · par saison</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌿</span>
+      <div>
+        <h1>Recettes végétariennes</h1>
+        <p class="subtitle">Cuisiner avec les saisons</p>
+      </div>
+    </div>
+    <div id="stats" class="stats" aria-label="Statistiques de la base"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="filters" aria-label="Filtres">
+      <h2>Filtrer</h2>
+
+      <label for="q">Rechercher</label>
+      <input id="q" type="search" placeholder="Titre, ingrédient, mot-clé…" autocomplete="off">
+
+      <label for="saison">Saison</label>
+      <select id="saison"><option value="">Toutes les saisons</option></select>
+
+      <label for="ingredient">Ingrédient</label>
+      <select id="ingredient"><option value="">Tous les ingrédients</option></select>
+
+      <label for="difficulte">Difficulté</label>
+      <select id="difficulte"><option value="">Toutes</option></select>
+
+      <label for="tag">Tag</label>
+      <select id="tag"><option value="">Tous les tags</option></select>
+
+      <label for="max_time">Temps total max. : <strong id="time_value">—</strong></label>
+      <input id="max_time" type="range" min="10" max="120" step="5" value="120">
+
+      <button id="reset" type="button" class="reset">Réinitialiser les filtres</button>
+    </aside>
+
+    <main class="content">
+      <div class="content-head">
+        <h2>Les recettes</h2>
+        <span id="count" class="count"></span>
+      </div>
+      <div id="cards" class="cards"></div>
+    </main>
+  </div>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <button id="close" class="close" aria-label="Fermer">×</button>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
