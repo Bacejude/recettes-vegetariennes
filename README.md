@@ -23,11 +23,7 @@ Les variables d'environnement sont injectées par l'intégration Neon. Après mo
 vercel --prod --yes
 ```
 
-La connexion Git pour les déploiements automatiques nécessite que l'application GitHub de Vercel soit autorisée sur le compte, puis :
-
-```powershell
-vercel git connect https://github.com/Bacejude/recettes-vegetariennes --yes
-```
+La connexion Git est en place : chaque push sur `main` déclenche un déploiement automatique.
 
 ## Sécurité
 
