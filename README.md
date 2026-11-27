@@ -1,32 +1,34 @@
 # Recettes végétariennes — version Vercel
 
-Application web statique + functions serverless Python, connectée à une base PostgreSQL hébergée via `DATABASE_URL`.
+Application déployée sur Vercel : interface statique + une function Python WSGI connectée à Neon PostgreSQL.
+
+- Production : https://recettes-vegetariennes-vercel.vercel.app
+- Dépôt : https://github.com/Bacejude/recettes-vegetariennes
+- Base : ressource Neon `recettes-vegetariennes-db` connectée au projet Vercel (variable `DATABASE_URL`)
 
 ## Structure
 
 - `public/` : interface (HTML/CSS/JS), servie à la racine.
-- `api/filters.py`, `api/stats.py`, `api/recipes.py`, `api/recipes/[id].py` : endpoints JSON.
+- `api/index.py` : application WSGI unique, route `/api/filters`, `/api/stats`, `/api/recipes`, `/api/recipes/<id>`.
 - `api/_db.py` : connexion PostgreSQL et requêtes partagées.
-- `db/schema.sql`, `db/seed.sql` : schéma et données à importer dans la base hébergée.
-- `requirements.txt` : `psycopg[binary]`.
+- `db/schema.sql`, `db/seed.sql` : schéma et données importés dans Neon.
+- `pyproject.toml` : entrypoint Vercel (`api.index:application`) et dépendance `psycopg[binary]`.
+- `import-db.ps1` : import local du schéma et des données dans Neon via `psql` (lit `.env.local`, non versionné).
 
-## Déploiement
+## Redéployer
 
-1. Créer une base PostgreSQL hébergée (Neon, Supabase, Vercel Marketplace…).
-2. Importer `db/schema.sql` puis `db/seed.sql` dans cette base.
-3. Définir la variable d'environnement Vercel `DATABASE_URL` avec la chaîne de connexion (y compris `?sslmode=require` si nécessaire).
-4. Pousser ce dossier sur le dépôt GitHub `Bacejude/recettes-vegetariennes`.
-5. Importer le dépôt dans Vercel, ou `vercel --prod` après `vercel link`.
-
-## Développement local (données hébergées)
+Les variables d'environnement sont injectées par l'intégration Neon. Après modification du code :
 
 ```powershell
-$env:DATABASE_URL = 'postgres://…'
-python -m http.server 8765 --directory public   # interface seule (les /api ne fonctionnent pas)
+vercel --prod --yes
 ```
 
-Pour tester les functions localement, utiliser `vercel dev` (nécessite `vercel link`).
+La connexion Git pour les déploiements automatiques nécessite que l'application GitHub de Vercel soit autorisée sur le compte, puis :
+
+```powershell
+vercel git connect https://github.com/Bacejude/recettes-vegetariennes --yes
+```
 
 ## Sécurité
 
-La base locale Windows utilisée jusqu'ici fonctionnait en authentification `trust` et sur `localhost` uniquement. La version hébergée doit utiliser un **mot de passe** et TLS ; ne jamais publier `DATABASE_URL` dans le dépôt (fichier `.env` ignoré par Git).
+Ne jamais committer `.env.local` (il contient `DATABASE_URL`). Le fichier est ignoré par Git.
